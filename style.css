@@ -1,0 +1,375 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{ 
+    --gold: #c59d5f; 
+    --dark: #2a2a2a; 
+    --light: #f3f3f3; 
+    --text: #777;
+    --footer: #222;
+}
+
+body{ 
+    font-family: 'Lato', sans-serif; 
+    overflow-x: hidden; /* Esconde qualquer conteúdo que ultrapasse a largura da tel*/
+}
+
+/* CONTAINER */
+
+.container{
+    display: flex;
+}
+
+
+
+.cabecalho{
+    width: 260px; 
+    height: 100vh; 
+
+    background: var(--light); /* Define a cor de fundo usando a variável light */
+
+    position: fixed; /* Mantém o cabeçalho fixo na tela */
+    left: 0; /* Cola o cabeçalho na esquerda */
+    top: 0; /* Cola o cabeçalho no topo */
+
+    display: flex; /* Ativa o Flexbox */
+    flex-direction: column; /* Organiza os itens em coluna */
+    align-items: center; /* Centraliza os itens na horizontal */
+
+    padding: 30px 20px; /* Adiciona espaçamento interno */
+}
+
+.foto{
+    display: flex; 
+    flex-direction: column; /* Coloca os elementos um abaixo do outro */
+    align-items: center; /* Centraliza os elementos */
+}
+
+.foto img{
+    width: 110px; 
+    height: 110px; 
+
+    border-radius: 50%; 
+    object-fit: cover; /* Faz a imagem preencher o espaço sem deformar */
+}
+
+.foto h2{
+    margin-top: 18px; 
+
+    font-family: 'Playfair Display', serif; /* Define a fonte do título */
+    font-size: 28px; 
+}
+
+.menu{
+    margin-top: 50px;
+
+    display: flex;
+    flex-direction: column; /* Coloca os links em coluna */
+    gap: 20px; /* Espaço entre os itens do menu */
+
+    align-items: center; 
+}
+.menu a{
+    text-decoration: none; /* Remove o sublinhado dos links */
+    color: var(--dark); /* Define a cor do texto do link */
+
+    font-size: 15px; 
+    font-weight: 700; 
+
+}
+
+.menu a:hover{
+    color: var(--gold); /* Muda a cor do link quando o mouse passa por cima */
+}
+
+.menu .active{
+    border-bottom: 2px solid black; /* Adiciona uma linha preta abaixo do link ativo */
+    padding-bottom: 3px; /* Cria um pequeno espaço entre o texto e a linha */
+}
+
+.newsletter{
+    margin-top: auto; /* Empurra a newsletter para o final do cabeçalho */
+    width: 100%; /* Faz ocupar toda a largura disponível */
+}
+
+.newsletter h3{
+    text-align: center; /* Centraliza o texto */
+    margin-bottom: 12px; /* Adiciona espaço abaixo do título */
+
+    font-size: 18px; /* Define o tamanho da letra */
+}
+
+.input-box{
+    display: flex; 
+
+    background: white; 
+    border: 1px solid #ddd; /* Adiciona uma borda cinza clara */
+}
+
+.input-box input{
+    width: 100%; 
+
+    border: none; /* Remove a borda */
+    outline: none; /* Remove a borda de seleção ao clicar */
+
+    padding: 12px; 
+
+    font-family: 'Lato', sans-serif; 
+}
+
+.input-box button{
+    width: 50px; 
+
+    border: none; 
+    background: white; 
+
+}
+/* MAIN */
+
+.main-content{
+    margin-left: 260px; /* Cria um espaço de 260px à esquerda para não ficar em cima do cabeçalho */
+    width: calc(100% - 260px); /* Faz o conteúdo ocupar o restante da largura da tela */
+}
+
+/* HERO */
+
+.nego{
+    min-height: 100vh; /* Altura mínima igual à altura da tela */
+    display: flex; 
+}
+
+.nego-image{
+    width: 53%; 
+    height: 100vh; 
+}
+
+.nego-image img{
+    width: 100%; 
+    height: 100%; 
+
+    object-fit: cover; /* Preenche o espaço sem deformar a imagem */
+}
+
+.nego-text{
+    width: 47%; 
+
+    display: flex; 
+    flex-direction: column; /* Organiza os itens em coluna */
+    justify-content: center; /* Centraliza os itens verticalmente */
+
+    padding: 70px 55px; 
+
+    position: relative; 
+
+    overflow: hidden; /* Esconde o que ultrapassar os limites */
+}
+
+.text{
+    position: absolute; 
+
+    top: 70px; 
+    left: 40px; 
+
+    font-family: 'Playfair Display', serif; 
+
+    font-size: 95px; 
+    font-weight: 700; /* Negrito */
+
+    color: rgba(0,0,0,0.04); 
+
+    white-space: nowrap; /* Impede quebra de linha */
+
+    z-index: 1; /* Fica atrás de outros elementos */
+}
+
+.hello{
+    color: #999; 
+
+    font-size: 15px;
+
+    margin-bottom: 10px; 
+
+    position: relative;
+    z-index: 2; /* Fica na frente do texto de fundo */
+}
+
+.nego-text h1{
+    font-family: 'Playfair Display', serif; 
+
+    font-size: clamp(52px, 5vw, 80px); 
+
+    line-height: 1.05; 
+
+    max-width: 540px; /* Largura máxima */
+
+    position: relative;
+    z-index: 2; /* Mantém o título acima do fundo */
+}
+
+.nego-text h1 span{
+    color: var(--gold); /* Destaca parte do título em dourado */
+}
+
+.descrip{
+    margin-top: 28px;  
+
+    max-width: 500px; 
+
+    color: var(--text); /* Cor do texto */
+
+    line-height: 2; /* Espaçamento entre linhas */
+
+    font-size: 16px; 
+
+    position: relative;
+    z-index: 2; 
+}
+
+.ass{
+    margin-top: 35px; 
+
+    font-family: 'Dancing Script', cursive; 
+    font-size: 52px; 
+
+    position: relative;
+    z-index: 2;
+}
+
+.social{
+    margin-top: 30px; 
+
+    display: flex;
+    gap: 15px; /* Espaço entre os ícones */
+
+    position: relative;
+    z-index: 2;
+}
+
+.social a{
+    width: 45px; 
+    height: 45px;
+
+    border-radius: 50%; 
+    background: #f2f2f2; 
+
+    display: flex;
+    align-items: center; 
+    justify-content: center; /* Centraliza horizontalmente */
+
+    text-decoration: none; /* Remove sublinhado */
+    color: black;
+
+
+}
+
+.social a:hover{
+    background: var(--gold); /* Muda o fundo ao passar o mouse */
+    color: white; /* Muda a cor do ícone */
+}
+
+/* INSTAGRAM */
+
+.instagram{
+    padding: 90px 40px; 
+}
+
+.instagram h2{
+    text-align: center; 
+
+    margin-bottom: 45px; 
+
+    font-size: 14px; 
+    letter-spacing: 5px;
+}
+
+.fotinha{
+    display: flex; 
+}
+
+.fotinha img{
+    width: 20%; /* Cada imagem ocupa 20% da largura */
+    height: 220px; /* Altura fixa */
+
+    object-fit: cover; /* Preenche sem deformar */
+
+
+}
+
+.fotinha img:hover{
+    opacity: .8; /* Deixa a imagem um pouco transparente ao passar o mouse */
+}
+
+/* FOOTER */
+
+footer{
+    background: var(--footer);
+
+    padding: 80px 50px; 
+
+    color: white; 
+}
+
+.ft-content{
+    display: flex; /* Coloca as colunas lado a lado */
+    gap: 50px; /* Espaço entre as colunas */
+}
+
+.ft-box{
+    flex: 1; /* Faz todas as colunas terem o mesmo tamanho */
+}
+
+.ft-box h3{
+    margin-bottom: 30px; 
+
+    font-size: 14px; 
+    letter-spacing: 4px;
+}
+
+.ft-gallery{
+    display: flex; 
+    flex-wrap: wrap; /* Permite quebrar linha */
+}
+
+.ft-fotinha img{
+    width: 33.33%; 
+    height: 90px; 
+
+    object-fit: cover; /* Ajusta sem deformar */
+}
+
+.ft-box ul{
+    list-style: none; /* Remove as bolinhas da lista */
+}
+
+.ft-box ul li{
+    display: flex; 
+    justify-content: space-between; /* Um item em cada extremidade */
+
+    padding: 15px 0; 
+
+    border-bottom: 1px solid #444; /* Linha separadora */
+
+    color: #aaa; 
+}
+
+.contact{
+    display: flex; 
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.contact p{
+    display: flex; 
+    gap: 14px; 
+
+    color: #aaa; 
+
+    line-height: 1.7; /* Espaçamento entre linhas */
+}
+
+.contact i{
+    color: var(--gold); /* Cor dourada para os ícones */
+}
